@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Phishing URL Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <p class="eyebrow">A simple safety check</p>
+            <h1>Phishing URL Detector</h1>
+            <p>Paste a URL below to check it for common warning signs.</p>
+        </header>
+
+        <form method="post">
+            <label for="url">URL to check</label>
+            <div class="form-row">
+                <input
+                    id="url"
+                    name="url"
+                    type="text"
+                    value="{{ url }}"
+                    placeholder="https://example.com"
+                    autocomplete="url"
+                    required
+                >
+                <button type="submit">Check</button>
+            </div>
+        </form>
+
+        {% if error %}
+        <p class="error" role="alert">{{ error }}</p>
+        {% endif %}
+
+        {% if result %}
+        <section class="result-card {{ result|lower }}" aria-live="polite">
+            <h2>Result: {{ result }}</h2>
+            <p class="score">Risk score: {{ score }} point(s)</p>
+
+            <h3>Warning signs</h3>
+            {% if warnings %}
+            <ul>
+                {% for warning in warnings %}
+                <li>{{ warning }}</li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p>No warning signs were found by these checks.</p>
+            {% endif %}
+        </section>
+        {% endif %}
+
+        <aside class="note">
+            <strong>Keep in mind:</strong> This app checks the URL text only. It
+            does not open or visit the URL. A low score does not guarantee that
+            a website is safe.
+        </aside>
+
+        <footer>
+            Each warning sign adds 1 point. 0–1 points is Safe, 2–3 is
+            Suspicious, and 4 or more is Dangerous.
+        </footer>
+    </main>
+</body>
+</html>
